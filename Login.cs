@@ -30,6 +30,8 @@ namespace GimSirick
                 return;
             }
 
+            bool loginCorrecto = false;
+
             try
             {
                 using (MySqlConnection con = Conexion.Obtener())
@@ -51,14 +53,7 @@ namespace GimSirick
                                 Sesion.IdUsuario = reader.GetInt32("IdUsuario");
                                 Sesion.NombreUsuario = usuario;
                                 Sesion.Rol = reader.GetString("Rol");
-
-                                MessageBox.Show("Bienvenido " + usuario + " (" + Sesion.Rol + ")");
-                            }
-                            else
-                            {
-                                MessageBox.Show("Usuario o contraseña incorrectos.");
-                                txtContrasena.Clear();
-                                txtContrasena.Focus();
+                                loginCorrecto = true;
                             }
                         }
                     }
@@ -66,8 +61,35 @@ namespace GimSirick
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Error al conectar: " + ex.Message);
+                MessageBox.Show("Error: " + ex.Message);
+                return;
+            }
+
+            if (!loginCorrecto)
+            {
+                MessageBox.Show("Usuario o contraseña incorrectos.");
+                txtContrasena.Clear();
+                txtContrasena.Focus();
+                return;
+            }
+
+            this.Hide();
+
+            frmMenu menu = new frmMenu();
+            menu.ShowDialog();
+
+            if (menu.CerroSesion)
+            {
+                txtUsuario.Clear();
+                txtContrasena.Clear();
+                this.Show();
+                txtUsuario.Focus();
+            }
+            else
+            {
+                this.Close();
             }
         }
     }
-}
+    }
+
