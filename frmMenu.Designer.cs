@@ -153,6 +153,7 @@
             btnPagos.Text = "Pagos";
             btnPagos.TextImageRelation = TextImageRelation.ImageAboveText;
             btnPagos.UseVisualStyleBackColor = false;
+            btnPagos.Click += btnPagos_Click;
             // 
             // btnIngreso
             // 
@@ -170,6 +171,7 @@
             btnIngreso.Text = "Ingreso";
             btnIngreso.TextImageRelation = TextImageRelation.ImageAboveText;
             btnIngreso.UseVisualStyleBackColor = false;
+            btnIngreso.Click += btnIngreso_Click;
             // 
             // btnPlanes
             // 

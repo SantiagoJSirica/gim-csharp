@@ -46,5 +46,17 @@ namespace GimSirick
             CerroSesion = true;
             this.Close();
         }
+
+        private void btnPagos_Click(object sender, EventArgs e)
+        {
+            frmPagos pagos = new frmPagos();
+            pagos.ShowDialog();
+        }
+
+        private void btnIngreso_Click(object sender, EventArgs e)
+        {
+            frmIngreso ingreso = new frmIngreso();
+            ingreso.ShowDialog();
+        }
     }
 }
