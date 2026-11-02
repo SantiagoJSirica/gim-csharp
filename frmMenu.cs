@@ -58,5 +58,11 @@ namespace GimSirick
             frmIngreso ingreso = new frmIngreso();
             ingreso.ShowDialog();
         }
+
+        private void btnPlanes_Click(object sender, EventArgs e)
+        {
+            frmPlanes planes = new frmPlanes();
+            planes.ShowDialog();
+        }
     }
 }

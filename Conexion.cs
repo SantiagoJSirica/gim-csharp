@@ -9,8 +9,7 @@ namespace GimSirick
 {
     static public class Conexion
     {
-        private static string cadena =
-            "server=localhost;port=3306;database=gimnasiodb;user=root;password=Taller2026.;";
+        private static string cadena = Secretos.CadenaConexion;
 
         public static MySqlConnection Obtener()
         {

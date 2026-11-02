@@ -2,7 +2,7 @@
 USE GimnasioDB;
 
 CREATE TABLE Usuarios (
-	IdUsario INT auto_increment PRIMARY KEY,
+	IdUsuario INT auto_increment PRIMARY KEY,
     NombreUsuario VARCHAR (50) NOT NULL UNIQUE,
     Contrasena VARCHAR(64) NOT NULL,
     Rol VARCHAR (20) NOT NULL CHECK (Rol IN ('Admin', 'Recepcionista'))
