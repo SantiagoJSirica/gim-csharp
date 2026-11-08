@@ -64,5 +64,17 @@ namespace GimSirick
             frmPlanes planes = new frmPlanes();
             planes.ShowDialog();
         }
+
+        private void btnUsuarios_Click(object sender, EventArgs e)
+        {
+            frmUsuarios usuarios = new frmUsuarios();
+            usuarios.ShowDialog();
+        }
+
+        private void btnReportes_Click(object sender, EventArgs e)
+        {
+            frmReportes reportes = new frmReportes();
+            reportes.ShowDialog();
+        }
     }
 }

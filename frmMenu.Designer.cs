@@ -211,6 +211,7 @@
             btnUsuarios.Text = "Usuarios";
             btnUsuarios.TextImageRelation = TextImageRelation.ImageAboveText;
             btnUsuarios.UseVisualStyleBackColor = false;
+            btnUsuarios.Click += btnUsuarios_Click;
             // 
             // btnReportes
             // 
@@ -228,6 +229,7 @@
             btnReportes.Text = "Reportes";
             btnReportes.TextImageRelation = TextImageRelation.ImageAboveText;
             btnReportes.UseVisualStyleBackColor = false;
+            btnReportes.Click += btnReportes_Click;
             // 
             // frmMenu
             // 
