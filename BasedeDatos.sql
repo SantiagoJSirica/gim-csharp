@@ -49,3 +49,27 @@ INSERT INTO Usuarios (NombreUsuario, Contrasena, Rol) VALUES
 INSERT INTO Planes (Nombre, Precio, DuracionDias) VALUES
 ('Mensual',    25000, 30),
 ('Trimestral', 65000, 90);
+
+-- ============================================
+-- Aplicación web para socios
+-- ============================================
+
+CREATE TABLE CuentasWeb (
+  IdCuenta INT AUTO_INCREMENT PRIMARY KEY,
+  IdSocio INT NOT NULL UNIQUE,
+  Email VARCHAR(100) NOT NULL UNIQUE,
+  PasswordHash VARCHAR(100) NOT NULL,
+  Estado VARCHAR(20) NOT NULL DEFAULT 'Activa' CHECK (Estado IN ('Activa', 'Suspendida')),
+  FechaCreacion DATETIME NOT NULL,
+  UltimoLogin DATETIME NULL,
+  FOREIGN KEY (IdSocio) REFERENCES Socios(IdSocio) ON DELETE CASCADE
+);
+
+CREATE TABLE CodigosActivacion (
+  IdCodigo INT AUTO_INCREMENT PRIMARY KEY,
+  IdSocio INT NOT NULL,
+  CodigoHash CHAR(64) NOT NULL,
+  Expira DATETIME NOT NULL,
+  UsadoEn DATETIME NULL,
+  FOREIGN KEY (IdSocio) REFERENCES Socios(IdSocio) ON DELETE CASCADE
+);

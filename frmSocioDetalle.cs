@@ -23,6 +23,7 @@ namespace GimSirick
             this.Load += frmSocioDetalle_Load;
             btnGuardar.Click += btnGuardar_Click;
             btnCancelar.Click += btnCancelar_Click;
+            btnCodigoWeb.Click += btnCodigoWeb_Click;
         }
         private void label1_Click(object? sender, EventArgs e)
         {
@@ -33,6 +34,7 @@ namespace GimSirick
         {
             try
             {
+                btnCodigoWeb.Visible = idSocio != 0;
                 CargarPlanes();
                 if (idSocio != 0)
                 {
@@ -151,5 +153,77 @@ namespace GimSirick
         {
             this.Close();
         }
+
+        private void btnCodigoWeb_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                using (MySqlConnection con = Conexion.Obtener())
+                {
+                    con.Open();
+
+                    using (MySqlCommand cmd = new MySqlCommand(
+                        "SELECT COUNT(*) FROM CuentasWeb WHERE IdSocio = @id", con))
+                    {
+                        cmd.Parameters.AddWithValue("@id", idSocio);
+                        if (Convert.ToInt32(cmd.ExecuteScalar()) > 0)
+                        {
+                            MessageBox.Show("Este socio ya tiene una cuenta web.");
+                            return;
+                        }
+                    }
+
+                    const string alfabeto = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+                    char[] letras = new char[8];
+                    for (int i = 0; i < letras.Length; i++)
+                    {
+                        letras[i] = alfabeto[System.Security.Cryptography.RandomNumberGenerator.GetInt32(alfabeto.Length)];
+                    }
+                    string codigo = new string(letras);
+
+                    using (MySqlTransaction tx = con.BeginTransaction())
+                    {
+                        try
+                        {
+                            using (MySqlCommand cmd = new MySqlCommand(
+                                "DELETE FROM CodigosActivacion WHERE IdSocio = @id AND UsadoEn IS NULL", con, tx))
+                            {
+                                cmd.Parameters.AddWithValue("@id", idSocio);
+                                cmd.ExecuteNonQuery();
+                            }
+
+                            using (MySqlCommand cmd = new MySqlCommand(
+                                "INSERT INTO CodigosActivacion (IdSocio, CodigoHash, Expira) " +
+                                "VALUES (@id, @hash, @expira)", con, tx))
+                            {
+                                cmd.Parameters.AddWithValue("@id", idSocio);
+                                cmd.Parameters.AddWithValue("@hash", Seguridad.Hashear(codigo));
+                                cmd.Parameters.AddWithValue("@expira", DateTime.UtcNow.AddDays(7));
+                                cmd.ExecuteNonQuery();
+                            }
+
+                            tx.Commit();
+                        }
+                        catch
+                        {
+                            tx.Rollback();
+                            throw;
+                        }
+                    }
+
+                    string visible = codigo.Substring(0, 4) + "-" + codigo.Substring(4);
+                    Clipboard.SetText(visible);
+                    MessageBox.Show(
+                        "Código de activación web:\n\n" + visible +
+                        "\n\nVálido por 7 días y de un solo uso. Ya está copiado al portapapeles.\n" +
+                        "Si generás otro, este deja de servir.",
+                        "Código generado");
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error: " + ex.Message);
+            }
+        }
     }
-}
+    }
